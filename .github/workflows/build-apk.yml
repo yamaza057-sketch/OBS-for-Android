@@ -7,6 +7,12 @@ name: Build Android APK
 #   schedule（每周一）               → 刷新 main 上 deps/Qt/ccache/Gradle 基线缓存，防止 7 天过期与 PR 冷编
 #   push 到 main（提交含 [build-apk]） → 显式请求构建（普通代码/文档 push 跳过不计费）
 on:
+  on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
     - cron: '0 3 * * 1'
   push:
