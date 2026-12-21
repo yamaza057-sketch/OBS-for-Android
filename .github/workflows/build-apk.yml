@@ -12,10 +12,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-  schedule:
-    - cron: '0 3 * * 1'
-  push:
-    branches: [main]
     tags: ['v*']
     # tag push 不受 paths 过滤影响，发版必定触发。
     paths:
