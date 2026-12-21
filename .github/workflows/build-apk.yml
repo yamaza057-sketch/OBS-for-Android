@@ -9,6 +9,12 @@ name: Build Android APK
 on:
   schedule:
     - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: '署名する'
+        type: boolean
+        default: true
   push:
     branches: [main]
     tags: ['v*']
@@ -47,21 +53,7 @@ on:
       - '!scripts/build-deps-windows.sh'
       - '!scripts/build-frontend-apk-wsl.sh'
       - '.github/workflows/build-apk.yml'
-  workflow_dispatch:
-    inputs:
-      sign:
-        description: '用 Secrets 里的密钥签名（需先配好 4 个 Secrets）'
-        type: boolean
-        default: true
-      create_release:
-        description: '构建成功后创建 GitHub Release 并上传 APK'
-        type: boolean
-        default: false
-      release_tag:
-        description: '手动创建 Release 时的 tag 名（留空则自动按 AndroidManifest.xml 使用 v<versionName>）'
-        type: string
-        default: ''
-
+  
 # 同一 ref 的重复触发取消旧任务。tag 不取消：避免发出半截 Release。
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
